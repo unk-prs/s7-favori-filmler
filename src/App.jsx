@@ -1,5 +1,6 @@
 import "./App.css";
 import SavedList from "./components/SavedList";
+impost { movies } from "./movies.js";
 // movies arrayini movies.js dosyasından import et
 
 function App() {
