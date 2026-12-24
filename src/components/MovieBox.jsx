@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 
 export default function MovieBox(props) {
-  const { title, director, metascore } = props.movie;
+  const { id, title, director, metascore } = props.movie;
 
   return (
     <div className="movie-card">
