@@ -1,5 +1,7 @@
 // movies arrayini movies.js dosyasından import et
 import { movies } from "../movies.js";
+import { useParams, useHistory } from "react-router-dom";
+
 
 export default function MovieDetails(props) {
   const { onSave } = props;
@@ -7,8 +9,14 @@ export default function MovieDetails(props) {
     - URL'deki id'yi params'dan al (ipucu: react-router-dom@5 dokümantasyonuna bakabilirsin.)
     - movies arrayinde o id ye sahip elemanı alttaki movie değişkenine eşitle
   */
-
+  let { id } = useParams();
+  let history = useHistory();
   const movie = null;
+
+
+  function BackButton() {
+    history.goBack();
+  }
 
   if (!movie) {
     return (
@@ -16,7 +24,7 @@ export default function MovieDetails(props) {
         <h2>Film bilgisi bulunamadı.</h2>
         <div className="movie-footer">
           {/* Geri dön butonuna tıklandığında bir önceki sayfaya gönder */}
-          <button>Geri dön</button>
+          <button type="button" data-testid="goBackBtn" onClick={BackButton}>Geri dön</button>
         </div>
       </div>
     );
