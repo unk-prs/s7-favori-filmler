@@ -1,0 +1,57 @@
+{
+  "stats": "1 passed, 12 failed out of 13",
+  "tests": [
+    {
+      "name": "react-router-dom v5 kullanılıyor mu?",
+      "state": "pass"
+    },
+    {
+      "name": "main.jsx'de react-router-dom wrapper componenti kullanılmış mı?",
+      "state": "fail"
+    },
+    {
+      "name": "App'de movies import edilmiş mi?",
+      "state": "fail"
+    },
+    {
+      "name": "App'de en az iki state tanımlanmış mı?",
+      "state": "fail"
+    },
+    {
+      "name": "App'de film listesi state'inin başlangıç değeri doğru mu?",
+      "state": "fail"
+    },
+    {
+      "name": "Ana sayfa '/' route'u MoviesList componentini ve filmleri render ediyor mu?",
+      "state": "fail"
+    },
+    {
+      "name": "'/filmler/:id' route'u MovieDetails componentini render ediyor mu?",
+      "state": "fail"
+    },
+    {
+      "name": "App'de handleSave fonksiyonu MovieDetails'e doğru şekilde gönderilmiş mi?",
+      "state": "fail"
+    },
+    {
+      "name": "Filme tıklanınca /filmler/:id rotasına yönlendiriyor mu?",
+      "state": "fail"
+    },
+    {
+      "name": "MovieDetails'da movies import edilmiş mi?",
+      "state": "fail"
+    },
+    {
+      "name": "URL'deki id'ye göre doğru film detayını gösteriyor",
+      "state": "fail"
+    },
+    {
+      "name": "MovieDetails componentında 'Geri dön' butonuna tıklandığında bir önceki sayfaya gidiyor mu?",
+      "state": "fail"
+    },
+    {
+      "name": "MovieDetails componentına iletilen kaydetme fonksiyonu doğru çalışıyor mu?",
+      "state": "fail"
+    }
+  ]
+}
