@@ -1,3 +1,5 @@
+import { Route, Switch } from "react-dom-router";
+
 export default function MovieBox(props) {
   const { title, director, metascore } = props.movie;
 
