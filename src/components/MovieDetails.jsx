@@ -11,10 +11,10 @@ export default function MovieDetails(props) {
   */
   let { id } = useParams();
   let history = useHistory();
-  const movie = null;
+  const movie = movies.find((movie) => String(movie.id) === id);
 
 
-  function BackButton() {
+  function handleGoBack() {
     history.goBack();
   }
 
@@ -24,7 +24,7 @@ export default function MovieDetails(props) {
         <h2>Film bilgisi bulunamadı.</h2>
         <div className="movie-footer">
           {/* Geri dön butonuna tıklandığında bir önceki sayfaya gönder */}
-          <button type="button" data-testid="goBackBtn" onClick={BackButton}>Geri dön</button>
+          <button type="button" data-testid="goBackBtn" onClick={handleGoBack}>Geri dön</button>
         </div>
       </div>
     );
@@ -49,9 +49,11 @@ export default function MovieDetails(props) {
       </div>
       <div className="movie-footer">
         {/* Geri dön butonuna tıklandığında bir önceki sayfaya gönder */}
-        <button data-testid="goBackBtn">Geri dön</button>
+        <button type="button" data-testid="goBackBtn" onClick={handleGoBack}>
+          Geri dön
+        </button>
         {/* kaydet butonuna tıklandığında bu filmi kaydedilenler filmler state'ine ekle */}
-        <button>Kaydet</button>
+        <button type="button" onClick={() => onSave(movie)}>Kaydet</button>
       </div>
     </div>
   );
