@@ -1,4 +1,4 @@
-import { Route, Switch } from "react-dom-router";
+import { Link } from "react-dom-router";
 
 export default function MovieBox(props) {
   const { title, director, metascore } = props.movie;
@@ -11,14 +11,15 @@ export default function MovieBox(props) {
           - movie-card içinde olmalı
           - alttaki h3 ve p'leri kapsamalı.
       */}
-
-      <h3>{title}</h3>
-      <p>
-        <strong>Director:</strong> {director}
-      </p>
-      <p>
-        <strong>Metascore:</strong> {metascore}
-      </p>
+       <Link to={`/filmler/${id}`}>
+        <h3>{title}</h3>
+        <p>
+          <strong>Director:</strong> {director}
+        </p>
+        <p>
+          <strong>Metascore:</strong> {metascore}
+        </p>
+      </Link>
     </div>
   );
 }
