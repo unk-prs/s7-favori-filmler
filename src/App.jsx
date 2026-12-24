@@ -1,6 +1,11 @@
+import { useState } from "react";
+import { Route } from "react-router-dom";
 import "./App.css";
+import MoviesList from "./components/MoviesList";
+import MovieDetails from "./components/MovieDetails";
 import SavedList from "./components/SavedList";
 import { movies } from "./movies.js";
+
 // movies arrayini movies.js dosyasından import et
 
 function App() {
@@ -10,6 +15,8 @@ function App() {
     - kaydedilmiş filmler için tanımladığın state'in başlangıç değeri boş array olsun. 
     - bunu SavedList componentına prop olarak gönder.
   */
+  const [movieList, setMovieList] = useState(movies);
+  const [savedList, setSavedList] = useState([]);
 
   const handleSave = (movie) => {
     /*
@@ -17,6 +24,11 @@ function App() {
       - aynı filmi 2. kez eklememeli.
       - bu fonksiyonu "Kaydet" butonunun olduğu componente prop olarak gönder.
     */
+    setSavedList((current) =>
+      current.some((saved) => saved.id === movie.id)
+        ? current
+        : [...current, movie]
+    );    
   };
 
   return (
@@ -29,12 +41,14 @@ function App() {
             - 2. route `/filmler/` parametresinden sonra `id` parametresini alacak  (örnek: `/filmler/2`, `/filmler/3`)
             - Bu route `MovieDetails` componentini görüntüleyecek.
         */}
+        <Route exact path="/">
+          <MoviesList movies={movieList} />
+        </Route>
 
-        <div className="movies box">
-          <em>Üstteki görevleri tamamladığında bu divi sil</em>
-        </div>
-
-        <SavedList savedList={[]} />
+        <Route path="/filmler/:id">
+          <MovieDetails onSave={handleSave} />
+        </Route>
+        <SavedList savedList={savedList} />
       </div>
     </div>
   );
