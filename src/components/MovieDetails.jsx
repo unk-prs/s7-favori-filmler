@@ -1,4 +1,5 @@
 // movies arrayini movies.js dosyasından import et
+import { movies } from "../movies.js";
 
 export default function MovieDetails(props) {
   const { onSave } = props;
